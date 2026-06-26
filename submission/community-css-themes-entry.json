@@ -1,0 +1,9 @@
+{
+  "name": "Neon Forge",
+  "author": "MrBiTs",
+  "repo": "mrbitsdcf/neon-forge",
+  "screenshot": "screenshot.png",
+  "modes": [
+    "dark"
+  ]
+}

@@ -1,0 +1,1513 @@
+/*
+Neon Forge for Obsidian
+A code-editor-inspired theme combining:
+- near-black VS Code-like chrome;
+- Monokai-style editor surfaces;
+- neon green navigation accents;
+- cyan, yellow, orange, pink and violet syntax colors;
+- an optional split-tone light mode with pale sidebars and a dark editor.
+
+Optional: the Style Settings community plugin can expose the color controls below.
+*/
+
+/* @settings
+name: Neon Forge
+id: neon-forge
+settings:
+  - id: nf-accent
+    title: Primary accent
+    type: variable-color
+    format: hex
+    default: '#8de342'
+  - id: nf-cyan
+    title: Cyan
+    type: variable-color
+    format: hex
+    default: '#66d9ef'
+  - id: nf-yellow
+    title: Yellow
+    type: variable-color
+    format: hex
+    default: '#e6db74'
+  - id: nf-orange
+    title: Orange
+    type: variable-color
+    format: hex
+    default: '#fd971f'
+  - id: nf-pink
+    title: Pink
+    type: variable-color
+    format: hex
+    default: '#f92672'
+  - id: nf-violet
+    title: Violet
+    type: variable-color
+    format: hex
+    default: '#ae81ff'
+*/
+
+:root {
+  --nf-accent: #8de342;
+  --nf-cyan: #66d9ef;
+  --nf-yellow: #e6db74;
+  --nf-orange: #fd971f;
+  --nf-pink: #f92672;
+  --nf-violet: #ae81ff;
+  --nf-red: #ff5c57;
+
+  --nf-bg-black: #0b0d0b;
+  --nf-bg-chrome: #121410;
+  --nf-bg-sidebar: #181b16;
+  --nf-bg-editor: #272a23;
+  --nf-bg-editor-alt: #22251f;
+  --nf-bg-hover: #33372d;
+  --nf-bg-active: #404532;
+  --nf-border: #3b4034;
+  --nf-border-soft: #2e3229;
+
+  --nf-text: #f2f0d5;
+  --nf-text-soft: #d5d3b9;
+  --nf-text-muted: #989c87;
+  --nf-text-faint: #666b5d;
+
+  --nf-light-chrome: #ededed;
+  --nf-light-sidebar: #e3e3e3;
+  --nf-light-border: #c7c7c7;
+  --nf-light-text: #262626;
+  --nf-light-muted: #6a6a6a;
+
+  --font-interface-theme: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-text-theme: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-monospace-theme: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.theme-dark,
+.theme-light {
+  color-scheme: dark;
+
+  --background-primary: var(--nf-bg-editor);
+  --background-primary-alt: var(--nf-bg-editor-alt);
+  --background-secondary: var(--nf-bg-sidebar);
+  --background-secondary-alt: var(--nf-bg-chrome);
+  --background-modifier-hover: var(--nf-bg-hover);
+  --background-modifier-active-hover: var(--nf-bg-active);
+  --background-modifier-border: var(--nf-border);
+  --background-modifier-border-hover: #565d49;
+  --background-modifier-border-focus: var(--nf-accent);
+  --background-modifier-form-field: #1d201a;
+  --background-modifier-form-field-highlighted: #2d3128;
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
+  --background-modifier-cover: rgba(5, 6, 5, 0.72);
+  --background-modifier-error: #3a1c20;
+  --background-modifier-error-hover: #4a2228;
+  --background-modifier-success: #21331a;
+  --background-modifier-message: #171a15;
+
+  --text-normal: var(--nf-text);
+  --text-muted: var(--nf-text-muted);
+  --text-faint: var(--nf-text-faint);
+  --text-on-accent: #10130d;
+  --text-on-accent-inverted: #f7ffe9;
+  --text-error: #ff7272;
+  --text-success: #a7ef78;
+  --text-warning: var(--nf-orange);
+  --text-accent: var(--nf-cyan);
+  --text-accent-hover: #a6efff;
+  --text-selection: rgba(141, 227, 66, 0.23);
+  --text-highlight-bg: rgba(230, 219, 116, 0.24);
+  --text-highlight-bg-active: rgba(253, 151, 31, 0.28);
+
+  --interactive-normal: #25291f;
+  --interactive-hover: #34392d;
+  --interactive-accent: var(--nf-accent);
+  --interactive-accent-hover: #a2f05e;
+  --interactive-accent-hsl: 93, 74%, 57%;
+
+  --icon-color: #a8ad98;
+  --icon-color-hover: var(--nf-accent);
+  --icon-color-active: var(--nf-yellow);
+  --icon-color-focused: var(--nf-cyan);
+
+  --nav-item-color: #b8bba8;
+  --nav-item-color-hover: #f6f4dd;
+  --nav-item-color-active: var(--nf-yellow);
+  --nav-item-background-hover: rgba(141, 227, 66, 0.08);
+  --nav-item-background-active: rgba(141, 227, 66, 0.14);
+
+  --link-color: var(--nf-cyan);
+  --link-color-hover: #a5efff;
+  --link-external-color: var(--nf-violet);
+  --link-external-color-hover: #cdb8ff;
+  --link-unresolved-color: var(--nf-orange);
+  --link-unresolved-opacity: 0.9;
+
+  --tag-color: var(--nf-pink);
+  --tag-color-hover: #ff6ca4;
+  --tag-background: rgba(249, 38, 114, 0.12);
+  --tag-background-hover: rgba(249, 38, 114, 0.2);
+  --tag-border-color: rgba(249, 38, 114, 0.45);
+  --tag-border-color-hover: rgba(249, 38, 114, 0.8);
+
+  --code-normal: #f8f8e7;
+  --code-comment: #757a69;
+  --code-function: var(--nf-accent);
+  --code-important: var(--nf-pink);
+  --code-keyword: var(--nf-pink);
+  --code-operator: var(--nf-cyan);
+  --code-property: var(--nf-cyan);
+  --code-punctuation: #d7d5be;
+  --code-string: var(--nf-yellow);
+  --code-tag: var(--nf-pink);
+  --code-value: var(--nf-violet);
+
+  --blockquote-border-color: var(--nf-yellow);
+  --blockquote-color: var(--nf-text-soft);
+
+  --heading-color: var(--nf-yellow);
+  --h1-color: var(--nf-accent);
+  --h2-color: var(--nf-cyan);
+  --h3-color: var(--nf-yellow);
+  --h4-color: var(--nf-orange);
+  --h5-color: var(--nf-pink);
+  --h6-color: var(--nf-violet);
+
+  --checkbox-color: var(--nf-accent);
+  --checkbox-color-hover: #b3fa7c;
+  --checkbox-border-color: #757b66;
+  --checkbox-border-color-hover: var(--nf-accent);
+  --checklist-done-color: #777c6b;
+
+  --table-border-color: var(--nf-border);
+  --table-header-background: #1b1e18;
+  --table-header-background-hover: #242820;
+  --table-row-alt-background: rgba(255, 255, 255, 0.025);
+  --table-row-background-hover: rgba(141, 227, 66, 0.06);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: #464b3e;
+  --scrollbar-active-thumb-bg: var(--nf-accent);
+
+  --ribbon-background: var(--nf-bg-black);
+  --ribbon-background-collapsed: var(--nf-bg-black);
+  --titlebar-background: var(--nf-bg-black);
+  --titlebar-background-focused: #080908;
+  --titlebar-text-color: #aeb29e;
+  --titlebar-text-color-focused: var(--nf-accent);
+  --tab-text-color: #a3a791;
+  --tab-text-color-active: var(--nf-yellow);
+  --tab-text-color-focused: #d7dac8;
+  --tab-text-color-focused-active: var(--nf-yellow);
+  --tab-container-background: var(--nf-bg-chrome);
+  --status-bar-background: var(--nf-bg-black);
+  --status-bar-text-color: #8e9380;
+
+  --divider-color: var(--nf-border-soft);
+  --divider-color-hover: var(--nf-accent);
+  --indentation-guide-color: #35392f;
+  --indentation-guide-color-active: #747b61;
+
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --input-radius: 2px;
+  --button-radius: 2px;
+  --tab-radius-active: 0;
+  --modal-radius: 4px;
+  --menu-radius: 3px;
+  --checkbox-radius: 2px;
+  --toggle-radius: 3px;
+  --toggle-thumb-radius: 2px;
+
+  --file-line-width: 920px;
+  --line-height-normal: 1.62;
+  --line-height-tight: 1.38;
+}
+
+/* Split-tone mode: pale IDE chrome around a dark writing surface. */
+.theme-light {
+  color-scheme: dark;
+}
+
+.theme-light .workspace-ribbon,
+.theme-light .mod-left-split,
+.theme-light .mod-right-split,
+.theme-light .workspace-sidedock-vault-profile,
+.theme-light .side-dock-settings,
+.theme-light .side-dock-actions,
+.theme-light .workspace-tab-header-container:not(.mod-top),
+.theme-light .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  --background-secondary: var(--nf-light-sidebar);
+  --background-secondary-alt: var(--nf-light-chrome);
+  --background-modifier-hover: #d5d5d5;
+  --background-modifier-active-hover: #c9c9c9;
+  --background-modifier-border: var(--nf-light-border);
+  --text-normal: var(--nf-light-text);
+  --text-muted: var(--nf-light-muted);
+  --text-faint: #8c8c8c;
+  --icon-color: #515151;
+  --icon-color-hover: #111111;
+  --nav-item-color: #393939;
+  --nav-item-color-hover: #111111;
+  --nav-item-color-active: #111111;
+  --nav-item-background-hover: rgba(0, 0, 0, 0.055);
+  --nav-item-background-active: rgba(0, 0, 0, 0.09);
+  background: var(--nf-light-sidebar);
+  color: var(--nf-light-text);
+}
+
+.theme-light .workspace-ribbon {
+  background: var(--nf-light-chrome);
+  border-color: var(--nf-light-border);
+}
+
+.theme-light .mod-left-split .workspace-tab-header-container,
+.theme-light .mod-right-split .workspace-tab-header-container {
+  background: var(--nf-light-chrome);
+  border-color: var(--nf-light-border);
+}
+
+.theme-light .mod-left-split .workspace-leaf-content,
+.theme-light .mod-right-split .workspace-leaf-content,
+.theme-light .workspace-sidedock-vault-profile {
+  background: var(--nf-light-sidebar);
+}
+
+.theme-light .mod-left-split .nav-file-title.is-active,
+.theme-light .mod-left-split .nav-folder-title.is-active,
+.theme-light .mod-right-split .nav-file-title.is-active,
+.theme-light .mod-right-split .nav-folder-title.is-active {
+  background: #cccccc;
+  color: #101010;
+}
+
+/* Core chrome */
+body {
+  letter-spacing: -0.01em;
+}
+
+.titlebar,
+.workspace-tab-header-container.mod-top,
+.workspace-tabs.mod-top-right-space .workspace-tab-header-container,
+.mod-root .workspace-tab-header-container {
+  background: var(--nf-bg-chrome);
+  border-bottom: 1px solid var(--nf-border-soft);
+}
+
+.workspace-tab-header {
+  border-radius: 0;
+  border-top: 2px solid transparent;
+}
+
+.workspace-tab-header:hover {
+  background: rgba(141, 227, 66, 0.06);
+}
+
+.workspace-tab-header.is-active {
+  background: var(--nf-bg-editor);
+  border-top-color: var(--nf-accent);
+  box-shadow: none;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--nf-yellow);
+}
+
+.workspace-tab-header-inner-close-button:hover,
+.clickable-icon:hover {
+  color: var(--nf-accent);
+  background: rgba(141, 227, 66, 0.08);
+}
+
+.workspace-ribbon {
+  border-right: 1px solid var(--nf-border-soft);
+}
+
+.workspace-split.mod-horizontal > * {
+  border-bottom-color: var(--nf-border-soft);
+}
+
+.workspace-split.mod-vertical > * {
+  border-right-color: var(--nf-border-soft);
+}
+
+.workspace-leaf-resize-handle:hover {
+  background: var(--nf-accent);
+}
+
+.status-bar {
+  border-top: 1px solid var(--nf-border-soft);
+  min-height: 22px;
+  font-size: 11px;
+}
+
+/* File explorer and navigation */
+.nav-header {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.nav-files-container {
+  padding: 6px 5px 18px;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: 2px;
+  min-height: 25px;
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  box-shadow: inset 2px 0 0 var(--nf-accent);
+}
+
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  box-shadow: inset 3px 0 0 var(--nf-accent);
+  font-weight: 600;
+}
+
+.nav-file-title.is-active .nav-file-title-content::before {
+  content: "› ";
+  color: var(--nf-accent);
+}
+
+.tree-item-children {
+  border-left: 1px solid var(--indentation-guide-color);
+  margin-left: 7px;
+  padding-left: 5px;
+}
+
+.tree-item-self.is-active {
+  color: var(--nav-item-color-active);
+}
+
+/* Search, command palette and menus */
+.prompt,
+.modal,
+.menu,
+.suggestion-container,
+.popover,
+.hover-popover {
+  background: #171a15;
+  border: 1px solid #4a503f;
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55);
+}
+
+.prompt-input-container {
+  border-bottom: 1px solid var(--nf-border);
+}
+
+.prompt-input,
+.search-input-container input,
+input[type="text"],
+input[type="search"],
+textarea,
+.dropdown {
+  background: #20231d;
+  border: 1px solid #484e3f;
+  color: var(--nf-text);
+  box-shadow: none;
+}
+
+.prompt-input:focus,
+.search-input-container input:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+.dropdown:focus {
+  border-color: var(--nf-accent);
+  box-shadow: 0 0 0 1px rgba(141, 227, 66, 0.25);
+}
+
+.suggestion-item.is-selected,
+.menu-item.selected,
+.menu-item:hover {
+  background: rgba(141, 227, 66, 0.12);
+  color: var(--nf-yellow);
+}
+
+/* Note surface */
+.markdown-source-view,
+.markdown-reading-view,
+.markdown-preview-view,
+.view-content {
+  background-color: var(--nf-bg-editor);
+}
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-reading-view {
+  font-variant-ligatures: contextual;
+}
+
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-preview-view .markdown-preview-sizer {
+  padding-top: 32px;
+  padding-bottom: 60px;
+}
+
+.markdown-source-view.mod-cm6 .cm-active.cm-line {
+  background: rgba(230, 219, 116, 0.045);
+  box-shadow: inset 2px 0 0 rgba(230, 219, 116, 0.42);
+}
+
+.markdown-source-view.mod-cm6 .cm-gutters {
+  background: var(--nf-bg-editor-alt);
+  color: #666b5c;
+  border-right: 1px solid var(--nf-border-soft);
+}
+
+.markdown-source-view.mod-cm6 .cm-activeLineGutter {
+  background: rgba(141, 227, 66, 0.08);
+  color: var(--nf-accent);
+}
+
+.markdown-source-view.mod-cm6 .cm-cursor,
+.markdown-source-view.mod-cm6 .cm-dropCursor {
+  border-left-color: var(--nf-accent);
+  border-left-width: 2px;
+}
+
+.cm-selectionBackground,
+::selection {
+  background: rgba(141, 227, 66, 0.23) !important;
+}
+
+.inline-title {
+  color: var(--nf-accent);
+  font-size: 1.85em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  border-bottom: 1px solid var(--nf-border);
+  padding-bottom: 0.35em;
+  margin-bottom: 1em;
+}
+
+/* Headings */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  color: var(--nf-accent);
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  color: var(--nf-cyan);
+  border-bottom: 1px solid rgba(102, 217, 239, 0.28);
+  padding-bottom: 0.2em;
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  color: var(--nf-yellow);
+}
+
+.markdown-rendered h4,
+.HyperMD-header-4 {
+  color: var(--nf-orange);
+}
+
+.markdown-rendered h5,
+.HyperMD-header-5 {
+  color: var(--nf-pink);
+}
+
+.markdown-rendered h6,
+.HyperMD-header-6 {
+  color: var(--nf-violet);
+}
+
+.cm-formatting-header {
+  color: #6c725f !important;
+}
+
+/* Markdown semantics */
+.markdown-rendered strong,
+.cm-strong {
+  color: var(--nf-yellow);
+  font-weight: 700;
+}
+
+.markdown-rendered em,
+.cm-em {
+  color: var(--nf-orange);
+}
+
+.markdown-rendered del,
+.cm-strikethrough {
+  color: #858978;
+  text-decoration-color: var(--nf-pink);
+}
+
+.markdown-rendered mark {
+  color: var(--nf-text);
+  border-radius: 2px;
+  padding: 0 0.18em;
+}
+
+.markdown-rendered a,
+.cm-hmd-internal-link,
+.cm-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.cm-formatting-link,
+.cm-formatting-link-string,
+.cm-formatting-code,
+.cm-formatting-list,
+.cm-formatting-quote {
+  color: #737866;
+}
+
+.markdown-rendered blockquote {
+  background: rgba(230, 219, 116, 0.045);
+  border-left: 3px solid var(--nf-yellow);
+  padding: 0.65em 1em;
+  color: var(--nf-text-soft);
+}
+
+.markdown-rendered hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--nf-accent), var(--nf-cyan), transparent);
+  opacity: 0.65;
+}
+
+/* Lists and tasks */
+.markdown-rendered ul > li::marker,
+.markdown-rendered ol > li::marker,
+.cm-formatting-list-ul,
+.cm-formatting-list-ol {
+  color: var(--nf-accent);
+}
+
+input[type="checkbox"] {
+  border-width: 1px;
+  box-shadow: none;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--nf-accent);
+  border-color: var(--nf-accent);
+}
+
+.markdown-preview-view ul > li.task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"] {
+  color: var(--checklist-done-color);
+}
+
+/* Tags */
+a.tag,
+.cm-hashtag {
+  border: 1px solid var(--tag-border-color);
+  border-radius: 2px;
+  font-size: 0.82em;
+  font-weight: 600;
+  padding: 0.08em 0.38em;
+  text-decoration: none;
+}
+
+/* Code */
+.markdown-rendered code,
+.cm-inline-code {
+  background: #171a15;
+  border: 1px solid #3a3f34;
+  border-radius: 2px;
+  color: var(--nf-yellow);
+  padding: 0.08em 0.3em;
+}
+
+.markdown-rendered pre,
+.HyperMD-codeblock {
+  background: #1d201a;
+}
+
+.markdown-rendered pre {
+  border: 1px solid #3c4136;
+  border-left: 3px solid var(--nf-accent);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  padding: 1em 1.1em;
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  border: 0;
+  color: var(--code-normal);
+  padding: 0;
+}
+
+/* CodeMirror and Prism syntax colors */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.cm-comment {
+  color: var(--code-comment) !important;
+  font-style: italic;
+}
+
+.token.punctuation,
+.cm-punctuation,
+.cm-bracket {
+  color: var(--code-punctuation) !important;
+}
+
+.token.property,
+.token.constant,
+.token.symbol,
+.token.deleted,
+.cm-propertyName,
+.cm-attribute {
+  color: var(--nf-cyan) !important;
+}
+
+.token.boolean,
+.token.number,
+.cm-number,
+.cm-bool,
+.cm-null {
+  color: var(--nf-violet) !important;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted,
+.cm-string,
+.cm-string-2 {
+  color: var(--nf-yellow) !important;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.cm-operator {
+  color: var(--nf-cyan) !important;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword,
+.cm-keyword,
+.cm-meta {
+  color: var(--nf-pink) !important;
+}
+
+.token.function,
+.token.class-name,
+.cm-variableName.function,
+.cm-typeName,
+.cm-className {
+  color: var(--nf-accent) !important;
+}
+
+.token.regex,
+.token.important,
+.token.variable,
+.cm-regexp,
+.cm-variableName.special {
+  color: var(--nf-orange) !important;
+}
+
+.token.namespace,
+.cm-variableName {
+  color: #f3f1d9;
+}
+
+/* Tables */
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown-rendered th {
+  color: var(--nf-accent);
+  text-align: left;
+  border-bottom: 2px solid var(--nf-accent);
+}
+
+.markdown-rendered td,
+.markdown-rendered th {
+  border-color: var(--nf-border);
+  padding: 0.55em 0.75em;
+}
+
+/* Callouts */
+.callout {
+  border: 1px solid rgba(var(--callout-color), 0.38);
+  border-left-width: 3px;
+  border-radius: 2px;
+  background: rgba(var(--callout-color), 0.065);
+}
+
+.callout-title {
+  font-weight: 700;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="info"] {
+  --callout-color: 102, 217, 239;
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="success"] {
+  --callout-color: 141, 227, 66;
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="question"] {
+  --callout-color: 253, 151, 31;
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="failure"],
+.callout[data-callout="bug"] {
+  --callout-color: 249, 38, 114;
+}
+
+.callout[data-callout="example"] {
+  --callout-color: 174, 129, 255;
+}
+
+/* Properties */
+.metadata-container {
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--nf-border-soft);
+  border-radius: 2px;
+  padding: 0.6em;
+}
+
+.metadata-property-key {
+  color: var(--nf-cyan);
+}
+
+.metadata-property-value {
+  color: var(--nf-yellow);
+}
+
+/* Buttons and toggles */
+button,
+.mod-cta {
+  box-shadow: none !important;
+  font-family: var(--font-interface-theme);
+}
+
+button:not(.clickable-icon) {
+  border: 1px solid #4b513f;
+}
+
+button:hover:not(.clickable-icon) {
+  border-color: var(--nf-accent);
+}
+
+.checkbox-container {
+  border-radius: 3px;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--nf-accent);
+}
+
+.checkbox-container::after {
+  border-radius: 2px;
+}
+
+/* Graph */
+.graph-view.color-fill {
+  color: var(--nf-bg-editor-alt);
+}
+
+.graph-view.color-fill-focused {
+  color: var(--nf-accent);
+}
+
+.graph-view.color-fill-tag {
+  color: var(--nf-pink);
+}
+
+.graph-view.color-fill-attachment {
+  color: var(--nf-orange);
+}
+
+.graph-view.color-fill-unresolved {
+  color: var(--nf-violet);
+}
+
+.graph-view.color-arrow,
+.graph-view.color-line {
+  color: #5a604f;
+}
+
+.graph-view.color-text {
+  color: var(--nf-text-soft);
+}
+
+/* Canvas */
+.canvas-node-container {
+  background: var(--nf-bg-editor-alt);
+  border-color: var(--nf-border);
+  border-radius: 3px;
+}
+
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  border-color: var(--nf-accent);
+  box-shadow: 0 0 0 1px rgba(141, 227, 66, 0.24);
+}
+
+.canvas-control-item {
+  background: var(--nf-bg-chrome);
+  border-color: var(--nf-border);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444a3c;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nf-accent);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+
+
+/* Dropdown/select fix for recent Obsidian builds */
+select,
+select.dropdown,
+.dropdown select,
+.setting-item-control select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none !important;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  padding-right: 1.4rem;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding-right: 0.35rem;
+}
+
+.dropdown::after {
+  content: "";
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background-color: var(--icon-color);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.dropdown:hover::after,
+.dropdown:focus-within::after {
+  background-color: var(--nf-accent);
+}
+
+.dropdown select:focus,
+select.dropdown:focus,
+.setting-item-control select:focus {
+  outline: none;
+}
+
+/* Compact, editor-like tooltips */
+.tooltip {
+  background: #0f110e;
+  border: 1px solid #4d5442;
+  color: var(--nf-text);
+  font-family: var(--font-interface-theme);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Mobile adjustments */
+.is-mobile {
+  --file-line-width: 100%;
+}
+
+.is-mobile .markdown-source-view.mod-cm6 .cm-content,
+.is-mobile .markdown-preview-view .markdown-preview-sizer {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+/* Print keeps the palette readable without consuming excessive ink. */
+@media print {
+  body,
+  .markdown-preview-view,
+  .markdown-rendered {
+    background: #ffffff !important;
+    color: #202020 !important;
+  }
+
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4,
+  .markdown-rendered h5,
+  .markdown-rendered h6,
+  .markdown-rendered strong,
+  .markdown-rendered em,
+  .markdown-rendered a {
+    color: #111111 !important;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered code {
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    border-color: #bdbdbd !important;
+  }
+}
+
+
+/* Version 1.0.2 refinements */
+body,
+.workspace,
+.workspace-leaf,
+.workspace-leaf-content,
+.nav-file-title,
+.nav-folder-title,
+.setting-item,
+.setting-item-control,
+.menu,
+.modal,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-interface-theme);
+}
+
+.nav-file-title,
+.nav-folder-title {
+  min-height: 28px;
+}
+
+.nav-file-title-content,
+.nav-folder-title-content,
+.tree-item-inner {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.setting-item-name,
+.vertical-tab-header-group-title,
+.search-result-file-title,
+.menu-item-title {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.setting-item-description,
+.setting-item-info,
+.setting-item-description code,
+.search-result-file-matched-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.setting-item {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.vertical-tab-header {
+  gap: 0.15rem;
+}
+
+.vertical-tab-nav-item {
+  font-size: 13.5px;
+  min-height: 30px;
+}
+
+.dropdown,
+select,
+select.dropdown,
+.dropdown select,
+.setting-item-control select {
+  border-radius: 4px;
+}
+
+.dropdown {
+  min-width: 132px;
+  min-height: 32px;
+  padding: 0 1.9rem 0 0.75rem;
+  background: #20231d;
+  border: 1px solid #4c5241;
+}
+
+.dropdown select,
+.setting-item-control select,
+select.dropdown,
+select {
+  width: 100%;
+  min-height: 30px;
+  padding: 0;
+}
+
+.dropdown:hover {
+  border-color: #646b57;
+  background: #242821;
+}
+
+.dropdown:focus-within,
+.setting-item-control select:focus,
+select.dropdown:focus,
+select:focus {
+  border-color: var(--nf-accent);
+  box-shadow: 0 0 0 1px rgba(141, 227, 66, 0.24);
+}
+
+.dropdown::after {
+  right: 0.6rem;
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.setting-item-control {
+  gap: 0.7rem;
+}
+
+.checkbox-container {
+  min-width: 18px;
+  min-height: 18px;
+}
+
+
+/* Version 1.0.4: reliable JetBrains Mono / monospace enforcement */
+:root,
+body,
+.theme-dark,
+.theme-light {
+  --nf-font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+
+  /* Obsidian font variables */
+  --font-interface-theme: var(--nf-font-mono) !important;
+  --font-text-theme: var(--nf-font-mono) !important;
+  --font-monospace-theme: var(--nf-font-mono) !important;
+  --font-interface-override: var(--nf-font-mono) !important;
+  --font-text-override: var(--nf-font-mono) !important;
+  --font-monospace-override: var(--nf-font-mono) !important;
+  --font-interface: var(--nf-font-mono) !important;
+  --font-text: var(--nf-font-mono) !important;
+  --font-monospace: var(--nf-font-mono) !important;
+}
+
+/* Apply the font explicitly because plugins and user settings may override
+   Obsidian's standard font variables on individual components. */
+html body,
+html body .app-container,
+html body .app-container *,
+html body input,
+html body button,
+html body select,
+html body textarea,
+html body option,
+html body optgroup,
+html body code,
+html body pre,
+html body kbd,
+html body samp,
+html body .cm-editor,
+html body .cm-scroller,
+html body .cm-content,
+html body .cm-line,
+html body .markdown-source-view,
+html body .markdown-reading-view,
+html body .markdown-preview-view,
+html body .markdown-rendered,
+html body .markdown-rendered *,
+html body .nav-file-title,
+html body .nav-folder-title,
+html body .setting-item,
+html body .modal,
+html body .menu,
+html body .prompt,
+html body .popover,
+html body .tooltip {
+  font-family: var(--nf-font-mono) !important;
+}
+
+/* Do not alter SVG/Lucide icon rendering. */
+html body svg,
+html body svg *,
+html body .svg-icon,
+html body .svg-icon * {
+  font-family: initial !important;
+}
+
+
+/* Version 1.0.5: full-width, responsive note layout */
+:root,
+body,
+.theme-dark,
+.theme-light {
+  --file-line-width: 100%;
+  --content-width: 100%;
+  --line-width: 100%;
+}
+
+/* Let notes use the full available content area instead of a narrow readable width. */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
+.markdown-source-view.mod-cm6 .cm-sizer,
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-preview-sizer,
+.view-content .markdown-preview-sizer {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-contentContainer,
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-preview-sizer {
+  max-width: 100% !important;
+}
+
+/* Balanced padding on large screens, still responsive on small screens. */
+.markdown-source-view.mod-cm6 .cm-contentContainer,
+.markdown-source-view.mod-cm6 .cm-gutters,
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-preview-sizer {
+  padding-left: clamp(20px, 2.4vw, 34px) !important;
+  padding-right: clamp(20px, 2.4vw, 34px) !important;
+}
+
+/* Make rendered content adapt to available width. */
+.markdown-rendered table {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdown-rendered img,
+.markdown-rendered svg,
+.markdown-rendered video,
+.markdown-rendered iframe,
+.markdown-rendered canvas,
+.markdown-source-view.mod-cm6 img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 pre,
+.markdown-rendered .el-pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-rendered blockquote,
+.markdown-rendered ul,
+.markdown-rendered ol {
+  max-width: 100%;
+}
+
+/* On smaller windows, reduce horizontal padding a bit more. */
+@media (max-width: 900px) {
+  .markdown-source-view.mod-cm6 .cm-contentContainer,
+  .markdown-source-view.mod-cm6 .cm-gutters,
+  .markdown-preview-view .markdown-preview-sizer,
+  .markdown-reading-view .markdown-preview-sizer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .markdown-source-view.mod-cm6 .cm-contentContainer,
+  .markdown-source-view.mod-cm6 .cm-gutters,
+  .markdown-preview-view .markdown-preview-sizer,
+  .markdown-reading-view .markdown-preview-sizer {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* Version 1.0.6: responsive reading, tables, headings and ultra-wide layout */
+:root,
+body,
+.theme-dark,
+.theme-light {
+  --nf-note-padding-x: clamp(18px, 2.6vw, 64px);
+  --nf-note-padding-y: clamp(20px, 2.2vw, 42px);
+  --nf-reading-font-size: clamp(14px, 0.24vw + 13.2px, 16px);
+  --nf-reading-line-height: 1.65;
+  --nf-table-header-bg: #191c17;
+  --nf-table-row-alt: rgba(255, 255, 255, 0.018);
+  --nf-table-row-hover: rgba(141, 227, 66, 0.055);
+}
+
+/* Keep the note fluid while preserving comfortable edge spacing. */
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-contentContainer {
+  box-sizing: border-box;
+  padding-left: var(--nf-note-padding-x) !important;
+  padding-right: var(--nf-note-padding-x) !important;
+}
+
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-preview-sizer {
+  padding-top: var(--nf-note-padding-y);
+  padding-bottom: var(--nf-note-padding-y);
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-size: var(--nf-reading-font-size);
+  line-height: var(--nf-reading-line-height);
+}
+
+.markdown-rendered p,
+.markdown-rendered li,
+.markdown-rendered blockquote,
+.markdown-rendered td,
+.markdown-rendered th {
+  line-height: var(--nf-reading-line-height);
+}
+
+/* Stronger, responsive heading hierarchy. */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  font-size: clamp(1.8rem, 1.05vw + 1.35rem, 2.45rem);
+  line-height: 1.18;
+}
+
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  font-size: clamp(1.48rem, 0.72vw + 1.15rem, 2rem);
+  line-height: 1.24;
+}
+
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  font-size: clamp(1.25rem, 0.42vw + 1.08rem, 1.58rem);
+  line-height: 1.3;
+}
+
+.markdown-rendered h4,
+.markdown-source-view.mod-cm6 .HyperMD-header-4 {
+  font-size: 1.12rem;
+}
+
+.markdown-rendered h5,
+.markdown-source-view.mod-cm6 .HyperMD-header-5 {
+  font-size: 1rem;
+}
+
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 {
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  scroll-margin-top: 4rem;
+  padding-top: 0.32em;
+  padding-bottom: 0.24em;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--nf-border);
+}
+
+/* Full-width responsive tables with readable cells and horizontal fallback. */
+.markdown-rendered .table-wrapper,
+.markdown-rendered .el-table {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.markdown-rendered table {
+  display: table;
+  width: 100%;
+  min-width: 680px;
+  max-width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: var(--nf-bg-editor-alt);
+}
+
+.markdown-rendered thead {
+  background: var(--nf-table-header-bg);
+}
+
+.markdown-rendered th {
+  color: var(--nf-accent);
+  font-weight: 700;
+  text-align: left;
+  white-space: normal;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  min-width: 10ch;
+  padding: 0.72em 0.82em;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background: var(--nf-table-row-alt);
+}
+
+.markdown-rendered tbody tr:hover {
+  background: var(--nf-table-row-hover);
+}
+
+.markdown-rendered td a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Media and embeds stay inside the available viewport. */
+.markdown-rendered img,
+.markdown-rendered video,
+.markdown-rendered canvas,
+.markdown-rendered iframe,
+.markdown-rendered .internal-embed,
+.markdown-rendered .media-embed {
+  max-width: 100%;
+}
+
+.markdown-rendered iframe,
+.markdown-rendered video {
+  width: 100%;
+}
+
+/* Code blocks retain horizontal scrolling without stretching the note. */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 pre,
+.markdown-rendered .el-pre {
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 1.52;
+  overflow-x: auto;
+}
+
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 code {
+  font-variant-ligatures: contextual;
+}
+
+/* Lists, quotes and callouts receive consistent responsive spacing. */
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: clamp(1.4rem, 2.1vw, 2.4rem);
+}
+
+.markdown-rendered blockquote,
+.markdown-rendered .callout {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ultra-wide screens keep full width while avoiding excessive edge pressure. */
+@media (min-width: 1800px) {
+  :root,
+  body,
+  .theme-dark,
+  .theme-light {
+    --nf-note-padding-x: clamp(48px, 3.4vw, 88px);
+    --nf-reading-font-size: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root,
+  body,
+  .theme-dark,
+  .theme-light {
+    --nf-note-padding-x: 16px;
+    --nf-note-padding-y: 18px;
+  }
+
+  .markdown-rendered table {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root,
+  body,
+  .theme-dark,
+  .theme-light {
+    --nf-note-padding-x: 12px;
+    --nf-note-padding-y: 14px;
+    --nf-reading-font-size: 14px;
+  }
+
+  .markdown-rendered table {
+    min-width: 560px;
+  }
+
+  .markdown-rendered th,
+  .markdown-rendered td {
+    padding: 0.62em 0.68em;
+  }
+}
+
